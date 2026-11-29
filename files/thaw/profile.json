@@ -531,7 +531,7 @@
     "itemOrder": {
       "alwaysHidden": [
         "com.apple.MenuBarAgent:com.apple.menuextra.sound",
-        "com.tinycast.app:Tinycast",
+        "com.abueammar.tinycast:Tinycast",
         "com.1password.1password:Item-0",
         "com.openai.codex:Item-0",
         "ch.protonvpn.mac:Item-0",
@@ -608,7 +608,7 @@
       "com.superlogical.rex:Item-0": "hidden",
       "com.superlogical.rex:Rex is working": "hidden",
       "com.superlogical.rex:Rex server running": "hidden",
-      "com.tinycast.app:Tinycast": "alwaysHidden",
+      "com.abueammar.tinycast:Tinycast": "alwaysHidden",
       "com.tinyspeck.slackmacgap:Item-0": "hidden",
       "com.zeitalabs.jottleai:Item-0": "hidden",
       "dev.kdrag0n.MacVirt:Item-0": "hidden",
@@ -627,7 +627,7 @@
     "savedSectionOrder": {
       "alwaysHidden": [
         "com.apple.MenuBarAgent:com.apple.menuextra.sound",
-        "com.tinycast.app:Tinycast",
+        "com.abueammar.tinycast:Tinycast",
         "com.1password.1password:Item-0",
         "com.openai.codex:Item-0",
         "ch.protonvpn.mac:Item-0",
