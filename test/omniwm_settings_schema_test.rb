@@ -8,7 +8,7 @@ class OmniWMSettingsSchemaTest < Minitest::Test
   include OmniWMSettingsHelper
 
   def test_uses_the_settings_schema_version_omniwm_supports
-    assert_equal 3, settings.fetch("schemaVersion")
+    assert_equal 5, settings.fetch("schemaVersion")
   end
 
   def test_declares_every_setting_omniwm_requires

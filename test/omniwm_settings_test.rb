@@ -19,6 +19,10 @@ class OmniWMSettingsTest < Minitest::Test
     assert_equal 2, visible_container_counts.fetch("Built-in Retina Display")
   end
 
+  def test_hides_workspace_bar_in_native_fullscreen
+    assert_equal true, settings.dig("workspaceBar", "hideInNativeFullscreen")
+  end
+
   private
 
   def hotkeys
@@ -67,8 +71,8 @@ class OmniWMSettingsTest < Minitest::Test
       focusColumn.0 focusColumn.1 focusColumn.2 focusColumn.3 focusColumn.4 focusColumn.5
       focusColumn.6 focusColumn.7 focusColumn.8 cycleSizeForward cycleSizeBackward
       expandContainerToAvailablePrimarySpan resetWindowSecondarySpan
-      setContainerPrimarySpan.decrease10Percent setContainerPrimarySpan.increase10Percent
-      setWindowSecondarySpan.decrease10Percent setWindowSecondarySpan.increase10Percent
+      resizeContainerPrimarySpan.shrink resizeContainerPrimarySpan.grow
+      resizeWindowSecondarySpan.shrink resizeWindowSecondarySpan.grow
       raiseAllFloatingWindows openMenuAnywhere toggleQuakeTerminal toggleOverview
     ]
   end
