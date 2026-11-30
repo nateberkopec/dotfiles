@@ -3,8 +3,9 @@ set -euo pipefail
 
 case "${1:-}" in
     personal)
-        daemon=executor-personal-tunnel
-        health=http://127.0.0.1:4401/health
+        url=https://server-1.tail6cc978.ts.net
+        /usr/bin/curl --fail --silent --show-error --max-time 5 "$url/health" >/dev/null
+        exec /usr/bin/open "$url"
         ;;
     speedshop)
         daemon=executor-speedshop-tunnel
@@ -19,10 +20,6 @@ esac
 cd "$HOME"
 "$HOME/.local/bin/mise" exec -- pitchfork start "global/$daemon"
 /usr/bin/curl --fail --silent --show-error --max-time 5 "$health" >/dev/null
-
-if [ "$1" = personal ]; then
-    exec /usr/bin/open http://127.0.0.1:4401
-fi
 
 repo="$HOME/Documents/Code.nosync/business/client_notes"
 exec "$HOME/.local/bin/mise" -C "$repo" exec -- "$repo/client_notes/bin/client-executor" web
