@@ -89,15 +89,6 @@
     "b6ba37231d97c8ebe75e82f11e7010f8585655197a9ed518811b1d489b178bc8",
     "97315ea3216e6e66f61c551a4584392eadeaeda58baa5f5ba98dc62beab5be95"
   ],
-  ".pi/agent/extensions/executor-watch/client.ts": [
-    "874e4c492a8072065ea37d211e1b8141e8a9951e52121d676f279f49355a05e6",
-    "c0a044345d3bfb713bede110b73b9b4143416541f03b1d0ed5b327e485f1e11d",
-    "56422e2394e36538e289f5c72f040ee4c6e1ff47b42ec8538e773429559bdbd3"
-  ],
-  ".pi/agent/extensions/executor-watch/index.ts": [
-    "bae5b5d79f121d1a6b822c9b34d35b91398edf34f887e060ee1c40366af5c3a6",
-    "a3e33b8b6aacd7e8a7bf99b04bfaa664ef360d63ca4eaa51bc77ac7648589ed3"
-  ],
   ".pi/agent/extensions/find_timeout.ts": [
     "390419abd9a2662f0b6fcdb291ac3b67307d3d4e5098b7ed6a873ad9cc747952",
     "390b27a43f0543af7ef31d50fd133f0031e0ac610aab02cd8d57c2aa4fcfe263"

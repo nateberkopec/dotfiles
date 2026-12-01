@@ -14,8 +14,6 @@ Rather than dirty up the present working directory, put "temporary" work files i
 
 When we have questions about how dependencies work, read the source code. Clone/download the dependency to /tmp, or use `bundle open` or equivalent.
 
-For web research, use the `exa` Executor app on server-1 (`web_search_exa`, `web_fetch_exa`).
-
 ## Autonomy
 
 Within the task I gave you, keep going: fix, retry, and take the next in-scope step yourself. Work exists only once it is on the remote: commit as you finish each logical unit, staging only files you changed, and push the branch right away. Push to your own branch, not the default branch. Open a PR only when I ask. Start and rerun CI yourself whenever it helps. Ask before other outward-facing actions I haven't requested, such as opening PRs, merging, publishing, deploying, messaging other people, or irreversible deletes.
@@ -30,7 +28,7 @@ Always pass an explicit `timeout` on shell tool calls. Without one, a harness ho
 
 The bash tool runs bash. Use fish syntax only inside `fish -c '…'`.
 
-Run commands expected to take more than 2 minutes (builds, test suites, watchers, deploys) in the background with output to a log file, then check back, so I can steer you meanwhile. For GitHub CI, use `executor_watch`.
+Run commands expected to take more than 2 minutes (builds, test suites, watchers, deploys) in the background with output to a log file, then check back, so I can steer you meanwhile.
 
 ## Pull Requests
 
@@ -44,11 +42,7 @@ For each piece of AI or human generated feedback:
 
 ## Git, Github
 
-If the `server-1` MCP is present, you must use `gh-agent` Executor app on server-1 for all GitHub interactions. Given an issue/PR URL (or `/pull/5`), call its GitHub tools through Executor, not `gh` CLI or web search. Executor apps are not MCP tools, so `mcp` search misses them: find them with server-1 `execute` running `return await tools.search({ query: "gh-agent <task>" })`, then call the returned path. If it's broken or you need something else, ask user.
-
-Every `gh-agent` write requires `model`: provide the actual writing model's runtime ID (`PI_MODEL` in Pi). Missing, blank, and placeholder model names are rejected. This requirement applies only to `gh-agent`, not other integrations.
-
-Everything you post to GitHub starts its body with `_This is AI-assisted. Model: $PI_MODEL_`. `gh-agent` adds this line itself, so you should only need to add it in special cases where you are not using `gh-agent`, such as a client toolkit. Never use `gh` to write to GitHub.
+Everything you post to GitHub starts its body with `_This is AI-assisted. Model: $PI_MODEL_`.
 
 A global git `commit-msg` hook adds an `AI-assisted` trailer to every commit you author. Never commit with `--no-verify`.
 
