@@ -35,9 +35,6 @@ class TrimMiseConfigTest < Minitest::Test
         [bootstrap.macos.launchd.agents.daybreak-sync]
         program = "daybreak-sync"
 
-        [bootstrap.macos.launchd.agents.paseo]
-        program = "paseo"
-
         [bootstrap.macos.launchd.agents.cua-driver]
         program = "cua-driver"
 

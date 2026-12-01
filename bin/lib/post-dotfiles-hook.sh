@@ -9,8 +9,6 @@ set -e
 
 bash "$HOME/.dotfiles/bin/lib/sync-git-hooks.sh"
 
-ruby "$HOME/.dotfiles/bin/lib/sync-paseo-models.rb"
-
 [ "$(uname -s)" = "Darwin" ] || exit 0
 
 legacy_wallpaper_label="com.user.woodblock-wallpaper"
