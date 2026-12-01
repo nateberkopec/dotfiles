@@ -10,7 +10,6 @@ hk = "2.14.0"
 broot = "1.62.0"
 difftastic = "0.72.0"
 starship = "1.27.0"
-"npm:@getpaseo/cli" = { version = "0.17.5", depends = ["github:aubepkg/aube"] }
 "npm:@openai/codex" = { version = "0.172.0", depends = ["github:aubepkg/aube"] }
 pipx = "1.19.1"
 uv = "0.13.10"
@@ -141,10 +140,9 @@ CARGO_HTTP_TIMEOUT = "30"
 # through mise's template engine; explicit entries create command/config links.
 # Git hooks are synced separately so an externally managed directory can be skipped.
 [dotfiles]
-"~" = { source = "~/.dotfiles/files/home", mode = "copy", exclude = [".git-hooks", ".claude/CLAUDE.md", ".codex/AGENTS.md", ".paseo/config.json", ".gem/credentials", ".aws/credentials"] }
+"~" = { source = "~/.dotfiles/files/home", mode = "copy", exclude = [".git-hooks", ".claude/CLAUDE.md", ".codex/AGENTS.md", ".gem/credentials", ".aws/credentials"] }
 "~/.gem/credentials" = { source = "~/.dotfiles/files/home/.gem/credentials", mode = "copy", permissions = "0600" }
 "~/.aws/credentials" = { source = "~/.dotfiles/files/home/.aws/credentials", mode = "copy", permissions = "0600" }
-"~/.paseo/config.json/shared" = { source = "~/.dotfiles/files/home/.paseo/config.json", merge = true }
 "~/.config/fish/conf.d/platform.fish" = { source = "~/.dotfiles/files/templates/platform.fish", mode = "template" }
 "~/.config/ghostty/config.platform" = { source = "~/.dotfiles/files/templates/ghostty-config.platform", mode = "template" }
 "~/.agents/mcp/mcp.json" = { source = "~/.dotfiles/files/templates/mcp.json.tera", mode = "template" }
@@ -249,17 +247,6 @@ run_at_load = true
 keep_alive = true
 stdout_path = "~/Library/Logs/activity-recall.out.log"
 stderr_path = "~/Library/Logs/activity-recall.err.log"
-
-[bootstrap.macos.launchd.agents.paseo]
-program = "~/.local/bin/mise"
-args = ["exec", "--", "paseo", "daemon", "run"]
-working_directory = "~"
-environment = { PASEO_HUB_URL = "https://hub.invalid", LANG = "en_US.UTF-8" }
-run_at_load = true
-keep_alive = true
-kickstart = true
-stdout_path = "~/Library/Logs/paseo.out.log"
-stderr_path = "~/Library/Logs/paseo.err.log"
 
 [bootstrap.hooks]
 pre-dotfiles = 'bash "$HOME/.dotfiles/bin/lib/unprotect-managed-files.sh"'

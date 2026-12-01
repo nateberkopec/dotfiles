@@ -59,8 +59,5 @@
 [hook "ai-assisted"]
 	command = test ! -x ~/.git-hooks/commit-msg || ~/.git-hooks/commit-msg
 	event = commit-msg
-[hook "client-checkout-guard"]
-	command = test ! -x ~/.git-hooks/reference-transaction || ~/.git-hooks/reference-transaction
-	event = reference-transaction
 [include]
 	path = ~/.gitconfig.local

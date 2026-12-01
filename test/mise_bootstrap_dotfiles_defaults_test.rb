@@ -6,7 +6,7 @@ class MiseBootstrapDotfilesDefaultsTest < Minitest::Test
     dotfiles = config.fetch("dotfiles")
 
     assert_equal(
-      {"source" => "~/.dotfiles/files/home", "mode" => "copy", "exclude" => [".git-hooks", ".claude/CLAUDE.md", ".codex/AGENTS.md", ".paseo/config.json", ".gem/credentials", ".aws/credentials"]},
+      {"source" => "~/.dotfiles/files/home", "mode" => "copy", "exclude" => [".git-hooks", ".claude/CLAUDE.md", ".codex/AGENTS.md", ".gem/credentials", ".aws/credentials"]},
       dotfiles.fetch("~")
     )
     [".gem/credentials", ".aws/credentials"].each do |file|
@@ -15,10 +15,6 @@ class MiseBootstrapDotfilesDefaultsTest < Minitest::Test
         dotfiles.fetch("~/#{file}")
       )
     end
-    assert_equal(
-      {"source" => "~/.dotfiles/files/home/.paseo/config.json", "merge" => true},
-      dotfiles.fetch("~/.paseo/config.json/shared")
-    )
     assert_equal "template", dotfiles.fetch("~/.config/fish/conf.d/platform.fish").fetch("mode")
     assert_equal "template", dotfiles.fetch("~/.config/ghostty/config.platform").fetch("mode")
     assert_equal "symlink", dotfiles.fetch("~/.local/bin/dotf").fetch("mode")
