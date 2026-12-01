@@ -519,20 +519,6 @@ url_api = "https://api.github.com/repos/pypa/pipx/releases/assets/784639362"
 version = "1.65.2"
 backend = "pipx:playwright"
 
-[[tools.pitchfork]]
-version = "2.36.0"
-backend = "packslip:github.com/jdx/pitchfork"
-
-[tools.pitchfork."platforms.linux-x64"]
-checksum = "sha256:55e12b9467d86d9aeda468e586d603a2107962de0305dc92c9fe84b7a3b35a17"
-url = "https://github.com/jdx/pitchfork/releases/download/v2.36.0/pitchfork-x86_64-unknown-linux-gnu.tar.gz"
-signer = "sigstore-oidc:https://github.com/jdx/pitchfork/.github/workflows/release.yml"
-
-[tools.pitchfork."platforms.macos-arm64"]
-checksum = "sha256:f85a855e814dd5918ea955d934594b2d3703fd066c087bf6bb5add97d59daee4"
-url = "https://github.com/jdx/pitchfork/releases/download/v2.36.0/pitchfork-aarch64-apple-darwin.tar.gz"
-signer = "sigstore-oidc:https://github.com/jdx/pitchfork/.github/workflows/release.yml"
-
 [[tools.pkl]]
 version = "0.33.1"
 backend = "aqua:apple/pkl"

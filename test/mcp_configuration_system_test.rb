@@ -19,7 +19,7 @@ class McpConfigurationSystemTest < Minitest::Test
     root = File.expand_path("..", __dir__)
     @system.execute!(["ln", "-s", root, File.join(@home, ".dotfiles")])
     personal = {
-      ".pi/agent/mcp-adapter.json" => {"mcpServers" => {"server-1" => {"url" => "https://executor.example/mcp"}}},
+      ".pi/agent/mcp-adapter.json" => {"mcpServers" => {"remote" => {"url" => "https://remote.example/mcp"}}},
       ".config/mcp/mcp.json" => {"mcpServers" => {"personal" => {"url" => "https://personal.example/mcp"}}}
     }
     personal.each { |path, config| write_config(path, config) }
