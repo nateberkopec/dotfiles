@@ -255,7 +255,6 @@ args = ["exec", "--", "syncthing", "serve", "--no-browser", "--no-restart"]
 working_directory = "~"
 run_at_load = true
 keep_alive = true
-kickstart = true
 stdout_path = "~/Library/Logs/syncthing.out.log"
 stderr_path = "~/Library/Logs/syncthing.err.log"
 

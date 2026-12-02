@@ -66,7 +66,6 @@ class MiseBootstrapPackagesLaunchdTest < Minitest::Test
     assert_equal "~", agent.fetch("working_directory")
     assert_equal true, agent.fetch("run_at_load")
     assert_equal true, agent.fetch("keep_alive")
-    assert_equal true, agent.fetch("kickstart")
     assert_equal "~/Library/Logs/syncthing.out.log", agent.fetch("stdout_path")
     assert_equal "~/Library/Logs/syncthing.err.log", agent.fetch("stderr_path")
   end
