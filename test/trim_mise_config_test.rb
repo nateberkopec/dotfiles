@@ -38,6 +38,9 @@ class TrimMiseConfigTest < Minitest::Test
         [bootstrap.macos.launchd.agents.cua-driver]
         program = "cua-driver"
 
+        [bootstrap.macos.launchd.agents.syncthing]
+        program = "syncthing"
+
         [settings]
         experimental = true
       TOML

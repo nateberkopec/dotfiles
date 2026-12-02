@@ -58,6 +58,18 @@ class MiseBootstrapPackagesLaunchdTest < Minitest::Test
     assert_equal "/tmp/yknotify.err", agent.fetch("stderr_path")
   end
 
+  def test_declares_syncthing_launch_agent
+    agent = config.dig("bootstrap", "macos", "launchd", "agents", "syncthing")
+
+    assert_equal "~/.local/bin/mise", agent.fetch("program")
+    assert_equal ["exec", "--", "syncthing", "serve", "--no-browser", "--no-restart"], agent.fetch("args")
+    assert_equal "~", agent.fetch("working_directory")
+    assert_equal true, agent.fetch("run_at_load")
+    assert_equal true, agent.fetch("keep_alive")
+    assert_equal "~/Library/Logs/syncthing.out.log", agent.fetch("stdout_path")
+    assert_equal "~/Library/Logs/syncthing.err.log", agent.fetch("stderr_path")
+  end
+
   def test_pins_bootstrap_tools
     tools = config.fetch("tools")
 
