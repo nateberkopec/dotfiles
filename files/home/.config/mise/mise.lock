@@ -54,6 +54,28 @@ checksum = "sha256:fb489929e25e66b8c026a1da8935f68f828134e115a1706f360ed73149b84
 url = "https://github.com/fish-shell/fish-shell/releases/download/4.9.3/fish-4.9.3.pkg"
 url_api = "https://api.github.com/repos/fish-shell/fish-shell/releases/assets/551147059"
 
+[[tools."aqua:syncthing/syncthing"]]
+version = "2.1.7"
+backend = "aqua:syncthing/syncthing"
+
+[tools."aqua:syncthing/syncthing"."platforms.linux-arm64"]
+checksum = "sha256:48e456690cd2b97e7d26b02b5ac35f62a3b36172267b144cfeaf02c993ab955c"
+url = "https://github.com/syncthing/syncthing/releases/download/v2.1.7/syncthing-linux-arm64-v2.1.7.tar.gz"
+url_api = "https://api.github.com/repos/syncthing/syncthing/releases/assets/661539668"
+provenance = "github-attestations"
+
+[tools."aqua:syncthing/syncthing"."platforms.linux-x64"]
+checksum = "sha256:2edc416e7ed136b7c858ed5f3f02a3b8316589605e54c380228ceea7acbf0142"
+url = "https://github.com/syncthing/syncthing/releases/download/v2.1.7/syncthing-linux-amd64-v2.1.7.tar.gz"
+url_api = "https://api.github.com/repos/syncthing/syncthing/releases/assets/661539639"
+provenance = "github-attestations"
+
+[tools."aqua:syncthing/syncthing"."platforms.macos-arm64"]
+checksum = "sha256:2df075b463231a307c91da657157beaed06383a941ba7ea04d33d536e3c4af38"
+url = "https://github.com/syncthing/syncthing/releases/download/v2.1.7/syncthing-macos-arm64-v2.1.7.zip"
+url_api = "https://api.github.com/repos/syncthing/syncthing/releases/assets/661539826"
+provenance = "github-attestations"
+
 [[tools.bat]]
 version = "0.26.1"
 backend = "aqua:sharkdp/bat"

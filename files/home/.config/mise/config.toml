@@ -50,6 +50,7 @@ claude = "2.1.332"
 agy = { version = "1.5.18", minimum_release_age = "0d" }
 gitleaks = "8.30.1"
 "1password-cli" = "2.42.0"
+"aqua:syncthing/syncthing" = "2.1.7"
 heroku = { version = "11.14.0", depends = ["github:aubepkg/aube"], aube_args = "--deny-build=cpu-features --deny-build=protobufjs --deny-build=ssh2 --deny-build=yarn" }
 
 [tool_alias.spinel]
@@ -247,6 +248,16 @@ run_at_load = true
 keep_alive = true
 stdout_path = "~/Library/Logs/activity-recall.out.log"
 stderr_path = "~/Library/Logs/activity-recall.err.log"
+
+[bootstrap.macos.launchd.agents.syncthing]
+program = "~/.local/bin/mise"
+args = ["exec", "--", "syncthing", "serve", "--no-browser", "--no-restart"]
+working_directory = "~"
+run_at_load = true
+keep_alive = true
+kickstart = true
+stdout_path = "~/Library/Logs/syncthing.out.log"
+stderr_path = "~/Library/Logs/syncthing.err.log"
 
 [bootstrap.hooks]
 pre-dotfiles = 'bash "$HOME/.dotfiles/bin/lib/unprotect-managed-files.sh"'
