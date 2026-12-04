@@ -178,6 +178,9 @@ run_mise_bootstrap() {
     if dotf_defers_privileged_work || ! mise_packages_supported; then
         args+=(--skip packages)
     fi
+    if ! is_debian && command -v launchctl >/dev/null 2>&1 && ! launchctl print "gui/$(id -u)" >/dev/null 2>&1; then
+        args+=(--skip macos-launchd-agents)
+    fi
     if [ "${DEBUG:-false}" != "true" ]; then
         args+=(--quiet)
     fi

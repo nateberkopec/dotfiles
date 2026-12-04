@@ -43,6 +43,8 @@ class EnvironmentTest < Minitest::Test
   end
 
   def test_gui_apps_inherit_the_aube_shim_directory
+    skip "no macOS GUI session" unless E2E.gui_session?
+
     expected = File.join(E2E.home, ".local", "share", "aube", "shims")
     plist = File.join(E2E.home, "Library", "LaunchAgents", "dev.mise.aube-gui-environment.plist")
     output, stderr, status = Open3.capture3("/usr/bin/plutil", "-convert", "json", "-o", "-", plist)
@@ -51,8 +53,6 @@ class EnvironmentTest < Minitest::Test
     assert_equal true, agent.fetch("RunAtLoad")
     refute agent.fetch("KeepAlive", false)
     assert_equal ["/bin/sh", "-p", "-c", 'exec /bin/launchctl setenv AUBE_SHIM_DIR "$HOME/.local/share/aube/shims"'], agent.fetch("ProgramArguments")
-    return unless E2E.gui_session?
-
     service = E2E.fish!("/bin/launchctl print gui/(id -u)/dev.mise.aube-gui-environment")
     assert_equal "not running", service[/^\s*state = (.+)$/, 1]
     assert_operator service[/^\s*runs = (\d+)$/, 1].to_i, :>, 0
