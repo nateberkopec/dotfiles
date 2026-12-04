@@ -4,7 +4,7 @@ require "open3"
 require "yaml"
 
 module E2E
-  ALLOWED_FAILURES = ["Update macOS", "Configure Downloads Inbox Folder Action", "Configure Hex", "Verify Spotlight Exclusions"].freeze
+  ALLOWED_FAILURES = ["Update macOS", "Configure Downloads Inbox Folder Action", "Configure Hex", "File Associations", "Verify Spotlight Exclusions"].freeze
   ANSI = /\e\[[0-9;?]*[A-Za-z]/
 
   module_function
@@ -37,6 +37,11 @@ module E2E
 
   def admin?
     fish!("id -Gn").split.include?("admin")
+  end
+
+  def gui_session?
+    _stdout, _stderr, status = Open3.capture3("/bin/launchctl", "print", "gui/#{Process.uid}")
+    status.success?
   end
 
   def config

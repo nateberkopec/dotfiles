@@ -1,2 +1,2 @@
 self-hosted-runner:
-  labels: [dotfiles-e2e-*]
+  labels: [avrea-macos-26-8-vcpu]

@@ -43,6 +43,8 @@ class EnvironmentTest < Minitest::Test
   end
 
   def test_gui_apps_inherit_the_aube_shim_directory
+    skip "no macOS GUI session" unless E2E.gui_session?
+
     expected = File.join(E2E.home, ".local", "share", "aube", "shims")
     plist = File.join(E2E.home, "Library", "LaunchAgents", "dev.mise.aube-gui-environment.plist")
     output, stderr, status = Open3.capture3("/usr/bin/plutil", "-convert", "json", "-o", "-", plist)
