@@ -86,13 +86,6 @@ jobs:
       run: sudo chown -R dotfiles-ci:staff /Users/dotfiles-ci
     - name: Converge and check
       run: bash tools/e2e/run_e2e.sh "${{ matrix.user }}" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/e2e-logs"
-    - name: Diagnose file associations on failure
-      if: failure() && matrix.user == 'admin'
-      run: |
-        duti -v -s com.nateberkopec.neovim-launcher .md all || true
-        duti -x .md || true
-        duti -d net.daringfireball.markdown || true
-        /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -dump | grep -A 5 -i neovim-launcher || true
     - name: Reclaim non-admin cache ownership
       if: success() && steps.e2e-cache.outputs.cache-hit != 'true' && matrix.user == 'nonadmin'
       run: |
@@ -134,13 +127,6 @@ jobs:
       run: bash tools/e2e/prepare_nonadmin.sh
     - name: Converge and check
       run: bash tools/e2e/run_e2e.sh "${{ matrix.user }}" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/e2e-logs"
-    - name: Diagnose file associations on failure
-      if: failure() && matrix.user == 'admin'
-      run: |
-        duti -v -s com.nateberkopec.neovim-launcher .md all || true
-        duti -x .md || true
-        duti -d net.daringfireball.markdown || true
-        /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -dump | grep -A 5 -i neovim-launcher || true
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       if: always()
       with:

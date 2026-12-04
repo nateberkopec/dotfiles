@@ -20,7 +20,7 @@ module ManagedPruning
       target = "gui/#{Process.uid}/#{hook.fetch("label")}"
       output, status = Open3.capture2e("launchctl", "print", target)
       unless status.success?
-        return if output.include?("Could not find service")
+        return if output.include?("Could not find service") || output.include?("Domain does not support specified action")
         raise "Cannot inspect #{target}: #{output}"
       end
       output, status = Open3.capture2e("launchctl", "bootout", target)
