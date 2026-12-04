@@ -1,5 +1,0 @@
-castwide.solargraph
-nateberkopec.simple-yaml-tools
-nateberkopec.vscodevim-core
-nateberkopec.wordcount
-shopify.ruby-lsp

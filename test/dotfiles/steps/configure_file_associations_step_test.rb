@@ -8,7 +8,7 @@ class ConfigureFileAssociationsStepTest < StepTestCase
     @fake_system.stub_macos
     write_config(:file_associations, {
       "file_associations" => {
-        "com.microsoft.VSCode" => [".md"]
+        "com.nateberkopec.neovim-launcher" => [".md"]
       }
     })
   end
@@ -16,7 +16,7 @@ class ConfigureFileAssociationsStepTest < StepTestCase
   def test_should_not_run_when_handler_matches
     @fake_system.stub_command(
       "duti -x .md 2>/dev/null",
-      "Visual Studio Code\n/Applications/Visual Studio Code.app\ncom.microsoft.VSCode",
+      "Neovim\n/Users/test/Applications/Neovim.app\ncom.nateberkopec.neovim-launcher",
       0
     )
     refute_should_run
@@ -41,18 +41,18 @@ class ConfigureFileAssociationsStepTest < StepTestCase
     assert_equal 1, step.notices.size
     assert_includes step.notices.first[:message], "duti is not available"
     refute_executed("duti -x .md 2>/dev/null")
-    refute_executed("duti -s com.microsoft.VSCode .md all")
+    refute_executed("duti -s com.nateberkopec.neovim-launcher .md all")
   end
 
   def test_runs_duti_command_for_each_extension
     step.run
-    assert_executed("duti -s com.microsoft.VSCode .md all")
+    assert_executed("duti -s com.nateberkopec.neovim-launcher .md all")
   end
 
   def test_complete_when_handler_matches
     @fake_system.stub_command(
       "duti -x .md 2>/dev/null",
-      "Visual Studio Code\n/Applications/Visual Studio Code.app\ncom.microsoft.VSCode",
+      "Neovim\n/Users/test/Applications/Neovim.app\ncom.nateberkopec.neovim-launcher",
       0
     )
     assert_complete
@@ -81,7 +81,7 @@ class ConfigureFileAssociationsStepTest < StepTestCase
   def test_handles_multiple_extensions
     write_config(:file_associations, {
       "file_associations" => {
-        "com.microsoft.VSCode" => [".md", ".txt"],
+        "com.nateberkopec.neovim-launcher" => [".md", ".txt"],
         "com.apple.Safari" => [".html"]
       }
     })
@@ -89,8 +89,8 @@ class ConfigureFileAssociationsStepTest < StepTestCase
 
     step.run
 
-    assert_executed("duti -s com.microsoft.VSCode .md all")
-    assert_executed("duti -s com.microsoft.VSCode .txt all")
+    assert_executed("duti -s com.nateberkopec.neovim-launcher .md all")
+    assert_executed("duti -s com.nateberkopec.neovim-launcher .txt all")
     assert_executed("duti -s com.apple.Safari .html all")
   end
 
