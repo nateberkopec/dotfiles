@@ -24,6 +24,7 @@ permissions:
 
 jobs:
   upgrade:
+    name: upgrade (${{ matrix.user }})
     if: github.event_name == 'pull_request'
     strategy:
       fail-fast: false
