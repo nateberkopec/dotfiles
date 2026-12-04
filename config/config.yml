@@ -41,12 +41,6 @@ vendor_apps:
     archive: zip
     team_id: W5364U7YZB
     admin_only: true
-  - name: Visual Studio Code
-    url: https://update.code.visualstudio.com/latest/darwin-arm64/stable
-    archive: zip
-    team_id: UBF8T346G9
-    commands:
-      code: Contents/Resources/app/bin/code
 spotlight_exclusions:
 - "~/Documents/Code.nosync"
 - "~/src"
@@ -65,18 +59,5 @@ time_machine_settings:
   - "~/.local/share/mise"
   - "~/Library/Application Support/com.apple.wallpaper/aerials/videos"
 file_associations:
-  com.microsoft.VSCode:
+  com.nateberkopec.neovim-launcher:
   - ".md"
-vscode_extension_sources:
-  nateberkopec.simple-yaml-tools:
-    github: nateberkopec/simple-yaml-tools
-    tag: v0.0.1
-    asset: simple-yaml-tools-0.0.1.vsix
-  nateberkopec.vscodevim-core:
-    github: nateberkopec/vscodevim
-    tag: core-v1.32.4
-    asset: vscodevim-core-1.32.4.vsix
-  nateberkopec.wordcount:
-    github: nateberkopec/vscode-wordcount
-    tag: v0.1.0-nate.1
-    asset: wordcount.vsix

@@ -31,8 +31,8 @@ end
 set -x LANG en_US.UTF-8
 set -x LC_ALL en_US.UTF-8
 if status is-interactive
-  set -x EDITOR "code --wait"
-  set -x VISUAL "code --wait"
+  set -x EDITOR "nvim"
+  set -x VISUAL "nvim"
 else
   set -x EDITOR true
   set -x VISUAL true

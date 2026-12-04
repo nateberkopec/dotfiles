@@ -8,7 +8,11 @@ class Dotfiles::Step::ConfigureFileAssociationsStep < Dotfiles::Step
   end
 
   def self.depends_on
-    [Dotfiles::Step::InstallBrewFormulaeStep, Dotfiles::Step::InstallVendorAppsStep]
+    [
+      Dotfiles::Step::InstallBrewFormulaeStep,
+      Dotfiles::Step::InstallVendorAppsStep,
+      Dotfiles::Step::InstallNvimLauncherAppStep
+    ]
   end
 
   def should_run?
