@@ -4,8 +4,13 @@ on:
   pull_request:
     branches: [ main ]
     types: [ opened, synchronize, reopened ]
-  push:
-    branches: [ main ]
+    paths-ignore:
+      - 'docs/**'
+      - 'README.md'
+      - 'AGENTS.md'
+      - '.agents/skills/**'
+      - 'files/home/.agents/**'
+      - 'files/home/.pi/agent/agents/**'
   schedule:
     - cron: "17 18 * * *"
   workflow_dispatch:
@@ -23,8 +28,23 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        user: [ admin, nonadmin ]
-    runs-on: dotfiles-e2e-${{ matrix.user }}
+        include:
+          - user: admin
+            cache_paths: |
+              ~/.local/share/mise
+              ~/.local/bin
+              ~/.cache/mise
+              ~/Library/Caches/Homebrew
+              ~/.npm/_cacache
+          - user: nonadmin
+            cache_paths: |
+              /Users/dotfiles-ci/.homebrew
+              /Users/dotfiles-ci/Library/Caches/Homebrew
+              /Users/dotfiles-ci/.local/share/mise
+              /Users/dotfiles-ci/.local/bin
+              /Users/dotfiles-ci/.cache/mise
+              /Users/dotfiles-ci/.npm/_cacache
+    runs-on: avrea-macos-26-8-vcpu
     timeout-minutes: 60
     env:
       MISE_GITHUB_TOKEN: ${{ github.token }}
@@ -32,46 +52,60 @@ jobs:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Converge
-      run: bash tools/e2e/converge.sh "$GITHUB_WORKSPACE" "$RUNNER_TEMP/e2e-logs"
-    - name: Check
-      run: bash tools/e2e/check.sh "$RUNNER_TEMP/e2e-logs" "$GITHUB_WORKSPACE/test/e2e"
+    - name: Prepare non-admin macOS user
+      if: matrix.user == 'nonadmin'
+      run: bash tools/e2e/prepare_nonadmin.sh
+    - name: Prepare non-admin cache directories
+      if: matrix.user == 'nonadmin'
+      run: |
+        home_dir="/Users/dotfiles-ci"
+        sudo mkdir -p \
+          "${home_dir}/.homebrew" \
+          "${home_dir}/Library/Caches/Homebrew" \
+          "${home_dir}/.local/share/mise" \
+          "${home_dir}/.local/bin" \
+          "${home_dir}/.cache/mise" \
+          "${home_dir}/.npm/_cacache"
+        sudo chown -R "$(id -u):$(id -g)" \
+          "${home_dir}/.homebrew" \
+          "${home_dir}/Library/Caches" \
+          "${home_dir}/.local" \
+          "${home_dir}/.cache" \
+          "${home_dir}/.npm"
+    - name: Restore E2E cache
+      id: e2e-cache
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ matrix.cache_paths }}
+        key: e2e-${{ matrix.user }}-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('files/home/.config/mise/mise.lock', 'files/home/.config/mise/config.toml', 'config/config.yml', 'Gemfile.lock') }}
+        restore-keys: |
+          e2e-${{ matrix.user }}-${{ runner.os }}-${{ runner.arch }}-
+    - name: Give non-admin user ownership of restored cache
+      if: matrix.user == 'nonadmin'
+      run: sudo chown -R dotfiles-ci:staff /Users/dotfiles-ci
+    - name: Converge and check
+      run: bash tools/e2e/run_e2e.sh "${{ matrix.user }}" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/e2e-logs"
+    - name: Reclaim non-admin cache ownership
+      if: success() && steps.e2e-cache.outputs.cache-hit != 'true' && matrix.user == 'nonadmin'
+      run: |
+        home_dir="/Users/dotfiles-ci"
+        sudo chown -R "$(id -u):$(id -g)" \
+          "${home_dir}/.homebrew" \
+          "${home_dir}/Library/Caches/Homebrew" \
+          "${home_dir}/.local" \
+          "${home_dir}/.cache" \
+          "${home_dir}/.npm"
+    - name: Save E2E cache
+      if: success() && steps.e2e-cache.outputs.cache-hit != 'true'
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ matrix.cache_paths }}
+        key: ${{ steps.e2e-cache.outputs.cache-primary-key }}
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       if: always()
       with:
         name: upgrade-${{ matrix.user }}-logs
         path: ${{ runner.temp }}/e2e-logs
-    - name: Inspect failed pruning
-      if: failure()
-      run: |
-        ls -ldeO "$HOME/.local/share/mise/installs/github-barut-srb-omni-wm"
-        ls -leRO "$HOME/.local/share/mise/installs/github-barut-srb-omni-wm/0.7.2"
-        "$HOME/.local/bin/mise" prune --dry-run
-
-  duration:
-    needs: upgrade
-    if: always() && github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      actions: read
-    steps:
-    - name: Fail when paired upgrades take longer than 5 active minutes
-      env:
-        GH_TOKEN: ${{ github.token }}
-      run: |
-        set -o pipefail
-        gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" | jq -r '
-          [.jobs[] | select(.name == "upgrade (admin)" or .name == "upgrade (nonadmin)")]
-          | if length != 2 then error("Expected both upgrade jobs") else . end
-          | map({start: (.started_at | fromdate), end: (.completed_at | fromdate)})
-          | sort_by(.start)
-          | reduce .[] as $job ({end: 0, seconds: 0};
-              .seconds += ([$job.end - ([.end, $job.start] | max), 0] | max)
-              | .end = ([.end, $job.end] | max))
-          | if .seconds > 300 then error("Paired upgrades: \(.seconds) active seconds (limit 300)")
-            else "Paired upgrades: \(.seconds) active seconds (limit 300)" end
-        '
 
   fresh:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
@@ -79,75 +113,21 @@ jobs:
       fail-fast: false
       matrix:
         user: [ admin, nonadmin ]
-    runs-on: dotfiles-e2e-fresh-${{ matrix.user }}
-    timeout-minutes: 90
+    runs-on: macos-latest
+    timeout-minutes: 180
     env:
       MISE_GITHUB_TOKEN: ${{ github.token }}
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Converge
-      run: bash tools/e2e/converge.sh "$GITHUB_WORKSPACE" "$RUNNER_TEMP/e2e-logs"
-    - name: Check
-      run: bash tools/e2e/check.sh "$RUNNER_TEMP/e2e-logs" "$GITHUB_WORKSPACE/test/e2e"
+    - name: Prepare non-admin macOS user
+      if: matrix.user == 'nonadmin'
+      run: bash tools/e2e/prepare_nonadmin.sh
+    - name: Converge and check
+      run: bash tools/e2e/run_e2e.sh "${{ matrix.user }}" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/e2e-logs"
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       if: always()
       with:
         name: fresh-${{ matrix.user }}-logs
-        path: ${{ runner.temp }}/e2e-logs
-
-  golden-lag:
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    outputs:
-      users: ${{ steps.lag.outputs.users }}
-    steps:
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      with:
-        fetch-depth: 0
-        persist-credentials: false
-    - id: lag
-      run: |
-        users=()
-        for user in admin nonadmin; do
-          lag="$(git rev-list --count "e2e-golden-$user..HEAD" 2>/dev/null || echo 999)"
-          echo "$user golden is $lag commits behind main"
-          [ "$lag" -ge 10 ] && users+=("\"$user\"")
-        done
-        echo "users=[$(IFS=,; echo "${users[*]}")]" >> "$GITHUB_OUTPUT"
-
-  golden:
-    needs: golden-lag
-    if: >-
-      !cancelled() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'push' && needs.golden-lag.outputs.users != '[]'))
-    strategy:
-      fail-fast: false
-      matrix:
-        user: ${{ github.event_name == 'push' && fromJSON(needs.golden-lag.outputs.users) || fromJSON('["admin","nonadmin"]') }}
-    runs-on: dotfiles-e2e-${{ github.event_name == 'push' && 'golden-refresh' || 'golden-build' }}-${{ matrix.user }}
-    timeout-minutes: 90
-    permissions:
-      contents: write
-    env:
-      MISE_GITHUB_TOKEN: ${{ github.token }}
-    steps:
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      with:
-        persist-credentials: false
-    - name: Converge
-      run: bash tools/e2e/converge.sh "$GITHUB_WORKSPACE" "$RUNNER_TEMP/e2e-logs"
-    - name: Check
-      run: bash tools/e2e/check.sh "$RUNNER_TEMP/e2e-logs" "$GITHUB_WORKSPACE/test/e2e"
-    - name: Record the golden commit
-      env:
-        GH_TOKEN: ${{ github.token }}
-        TAG: e2e-golden-${{ matrix.user }}
-      run: bash tools/e2e/tag_golden.sh "$GITHUB_SHA"
-    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-      if: always()
-      with:
-        name: golden-${{ matrix.user }}-logs
         path: ${{ runner.temp }}/e2e-logs

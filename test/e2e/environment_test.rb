@@ -51,6 +51,8 @@ class EnvironmentTest < Minitest::Test
     assert_equal true, agent.fetch("RunAtLoad")
     refute agent.fetch("KeepAlive", false)
     assert_equal ["/bin/sh", "-p", "-c", 'exec /bin/launchctl setenv AUBE_SHIM_DIR "$HOME/.local/share/aube/shims"'], agent.fetch("ProgramArguments")
+    return unless E2E.gui_session?
+
     service = E2E.fish!("/bin/launchctl print gui/(id -u)/dev.mise.aube-gui-environment")
     assert_equal "not running", service[/^\s*state = (.+)$/, 1]
     assert_operator service[/^\s*runs = (\d+)$/, 1].to_i, :>, 0

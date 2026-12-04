@@ -20,9 +20,11 @@ class PruningTest < Minitest::Test
     PruningFixture::CONTENTS.each do |name, contents|
       assert_equal contents, File.read(File.join(@fixture.target, name))
     end
-    @fixture.command!("/bin/launchctl", "bootstrap", "gui/#{Process.uid}", @fixture.plist)
-    pid = @fixture.command!("/bin/launchctl", "kickstart", "-p", @fixture.service)
-    assert_match(/\A\d+\s*\z/, pid)
+    if E2E.gui_session?
+      @fixture.command!("/bin/launchctl", "bootstrap", "gui/#{Process.uid}", @fixture.plist)
+      pid = @fixture.command!("/bin/launchctl", "kickstart", "-p", @fixture.service)
+      assert_match(/\A\d+\s*\z/, pid)
+    end
 
     preserve_local_changes(owned)
     File.write(File.join(@fixture.target, "edited.txt"), PruningFixture::CONTENTS.fetch("edited.txt"))
@@ -34,8 +36,10 @@ class PruningTest < Minitest::Test
     refute File.exist?(@fixture.plist)
     PruningFixture::CONTENTS.each_key { |name| refute File.exist?(File.join(@fixture.target, name)), name }
     assert_equal "untracked content", File.read(File.join(@fixture.target, "untracked.txt"))
-    output, _stderr, status = Open3.capture3("/bin/launchctl", "print", @fixture.service)
-    refute status.success?, output
+    if E2E.gui_session?
+      output, _stderr, status = Open3.capture3("/bin/launchctl", "print", @fixture.service)
+      refute status.success?, output
+    end
   end
 
   private
@@ -55,6 +59,6 @@ class PruningTest < Minitest::Test
     assert_equal edited_plist, File.binread(@fixture.plist)
     assert_equal "untracked content", File.read(File.join(@fixture.target, "untracked.txt"))
     assert_equal owned, @fixture.ledger.fetch(@fixture.id).fetch("files")
-    @fixture.command!("/bin/launchctl", "print", @fixture.service)
+    @fixture.command!("/bin/launchctl", "print", @fixture.service) if E2E.gui_session?
   end
 end

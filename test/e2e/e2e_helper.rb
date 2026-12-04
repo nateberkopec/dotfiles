@@ -39,6 +39,11 @@ module E2E
     fish!("id -Gn").split.include?("admin")
   end
 
+  def gui_session?
+    _stdout, _stderr, status = Open3.capture3("/bin/launchctl", "print", "gui/#{Process.uid}")
+    status.success?
+  end
+
   def config
     YAML.safe_load_file(File.join(dotfiles_dir, "config", "config.yml"))
   end
