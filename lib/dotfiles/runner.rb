@@ -136,26 +136,30 @@ class Dotfiles
     end
 
     def collect_step_results
-      mutex, results = Mutex.new, empty_results
       StepProgress.say "Verifying #{@step_classes.size} steps…"
-      spawn_result_threads(mutex, results).each(&:join)
-      results[:table_data] = results[:table_data].sort_by(&:first).map { |row| row.drop(1) }
-      results
+      merge_step_results(step_data_by_index)
+    end
+
+    def step_data_by_index
+      data_by_index = Array.new(@step_classes.size)
+      spawn_result_threads(data_by_index).each(&:join)
+      data_by_index
     end
 
     def empty_results
       {failed_steps: [], table_data: [], warnings: [], notices: [], errors: [], fixes: {}}
     end
 
-    def spawn_result_threads(mutex, results)
-      @step_classes.each_with_index.map do |step_class, i|
-        Thread.new { collect_single_step_result(step_class, i, mutex, results) }
+    def spawn_result_threads(data_by_index)
+      @step_classes.each_with_index.map do |step_class, index|
+        Thread.new { data_by_index[index] = build_step_data(step_class, index) }
       end
     end
 
-    def collect_single_step_result(step_class, index, mutex, results)
-      step_data = build_step_data(step_class, index)
-      mutex.synchronize { merge_step_result(step_data, results) }
+    def merge_step_results(all_step_data)
+      results = empty_results
+      all_step_data.each { |data| merge_step_result(data, results) }
+      results
     end
 
     def build_step_data(step_class, index)
@@ -168,12 +172,12 @@ class Dotfiles
         collected = []
         complete = true
       end
-      {index: index, name: step_name, complete: complete, step: step, errors: collected}
+      {name: step_name, complete: complete, step: step, errors: collected}
     end
 
     def merge_step_result(data, results)
       step = data[:step]
-      results[:table_data] << [data[:index], data[:name], step_status(data), step.ran? ? "Yes" : "No"]
+      results[:table_data] << [data[:name], step_status(data), step.ran? ? "Yes" : "No"]
       results[:failed_steps] << data[:name] unless data[:complete]
       results[:warnings].concat(step.warnings)
       results[:notices].concat(step.notices)
