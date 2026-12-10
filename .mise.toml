@@ -7,11 +7,11 @@ BUNDLE_PATH = "vendor/bundle"
 dfr = "./bin/dotf run"
 
 [tools]
-node = "26.13.1"
-"github:aubepkg/aube" = "2.11.0"
+node = "26.14.0"
+"github:aubepkg/aube" = "2.11.3"
 "npm:typescript" = "7.0.2"
-"npm:@earendil-works/pi-coding-agent" = "1.6.1"
-jactionlint = "2.6.0"
+"npm:@earendil-works/pi-coding-agent" = "1.8.0"
+jactionlint = "2.7.1"
 
 [deps.bundler]
 auto = true
