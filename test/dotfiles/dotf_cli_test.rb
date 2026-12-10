@@ -295,6 +295,7 @@ class DotfCliTest < Minitest::Test
       mise() {
         printf 'mise %s\\n' "$*" >> #{escaped_log}
         if [[ "$*" == *" deps bundler" ]]; then
+          [ "${MISE_ACTIVATE_AGGRESSIVE:-}" = 1 ] || return 1
           if [ "${MISE_DEPS_EXIT_STATUS:-0}" -ne 0 ]; then
             printf 'mise deps failed\n' >&2
             return "$MISE_DEPS_EXIT_STATUS"

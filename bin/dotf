@@ -322,6 +322,7 @@ cmd_run() {
     if dotf_defers_privileged_work; then
         echo "Noninteractive mode: skipping system packages, privileged steps, and migrations."
     fi
+    local -x MISE_ACTIVATE_AGGRESSIVE=1
     ensure_file_descriptor_limit
     acquire_dotf_lock
     init_logging
