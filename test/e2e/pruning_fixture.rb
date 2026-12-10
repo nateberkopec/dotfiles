@@ -44,8 +44,10 @@ class PruningFixture
   end
 
   def converge_ci(name)
-    output, status = Open3.capture2e({"CI" => "true"}, File.join(E2E.dotfiles_dir, "bin/dotf"), "run",
-      chdir: E2E.dotfiles_dir, stdin_data: "")
+    output, status = Bundler.with_unbundled_env do
+      Open3.capture2e({"CI" => "true"}, File.join(E2E.dotfiles_dir, "bin/dotf"), "run",
+        chdir: E2E.dotfiles_dir, stdin_data: "")
+    end
     File.write(File.join(E2E.log_dir, "pruning-#{name}.log"), output)
     [output, status]
   end
