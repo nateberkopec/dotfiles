@@ -14,7 +14,7 @@ starship = "1.27.0"
 pipx = "1.19.1"
 uv = "0.13.10"
 "pipx:playwright" = { version = "1.65.2", depends = ["pipx", "uv"] }
-"npm:@earendil-works/pi-coding-agent" = { version = "1.6.1", depends = ["github:aubepkg/aube"], minimum_release_age = "0d", aube_args = "--deny-build=@google/genai --deny-build=protobufjs" }
+"npm:@earendil-works/pi-coding-agent" = { version = "1.9.0", depends = ["github:aubepkg/aube"], minimum_release_age = "0d", aube_args = "--deny-build=@google/genai --deny-build=protobufjs" }
 "go:github.com/mikefarah/yq/v4" = "4.54.3"
 "go:github.com/noperator/yknotify" = "0.0.0-20260324103239-0c773bdadedb"
 "github:aldanial/cloc" = { version = "2.12", asset_pattern = "cloc-{{version}}.pl", bin = "cloc" }
@@ -47,7 +47,6 @@ tmux = "3.8"
 zoxide = "0.10.0"
 pkl = "0.33.1"
 claude = "2.1.332"
-agy = { version = "1.5.18", minimum_release_age = "0d" }
 gitleaks = "8.30.1"
 "1password-cli" = "2.42.0"
 "aqua:syncthing/syncthing" = "2.1.7"
