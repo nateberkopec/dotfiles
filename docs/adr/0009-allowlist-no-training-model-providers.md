@@ -29,7 +29,7 @@ Model author is irrelevant. We use open source models regardless of the lab whic
 
 Data at rest, gateway processing, and TLS termination are out of scope at this time because they are difficult to verify without an enterprise contract.
 
-Sometimes a provider/upstream has multiple inference services, only some of which guarantee no-train (e.g.: Google Vertex vs Antigravity). In that case, we do only use no-train endpoints. 
+Sometimes a provider/upstream has multiple inference services, only some of which guarantee no-train (e.g.: Google Vertex vs Google AI Ultra via Pi). In that case, we do only use no-train endpoints. 
 
 ### Client personal data and credentials
 
@@ -54,6 +54,9 @@ Provider-specific verification dates are noted below. This only reflects provide
 | openai (Sign in with ChatGPT, ChatGPT Pro) | OpenAI, US | first-party | ["Improve the model for everyone"](https://help.openai.com/en/articles/7730893-data-controls-faq) off, confirmed 2026-09-24 | compliant |
 | claude-code (Claude Max) | Anthropic, US | first-party | [model improvement setting](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training) off, confirmed 2026-09-24 | compliant |
 | google-vertex | Google Cloud, US | US multi-region endpoint | [Cloud Data Processing Addendum, Section 17 training restriction](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention) | compliant |
+| agy cli (Google AI Ultra) | Google LLC, US | first-party | ["Enable Telemetry"](https://antigravity.google/docs/settings/) off in `/config` (account-level setting); [Antigravity Terms §5](https://antigravity.google/terms/) allows opting out of training/review via Settings (Google still processes data to provide the service, handle feedback, and keep Antigravity safe; no ZDR). Reviewed 2026-12-10. | compliant |
+| google (API key, Google AI Ultra included GCP credits via Pi) | Google LLC, US | first-party | Monthly GCP credits claimed via [Google AI plans](https://aistudio.google.com/docs/google-ai-plans) on an active Cloud Billing account use [Gemini API Paid Services Terms](https://aistudio.google.com/docs/terms), which prohibit using prompts or responses to improve Google products. Reviewed 2026-12-10. | compliant |
+| google (Sign in with Google, Google AI Ultra via Pi) | Google LLC, US | first-party | Third-party coding agents pilot uses [Gemini API Unpaid Services Terms](https://aistudio.google.com/docs/terms) (outside EEA/UK/CH), under which prompts, code context, tool calls, and outputs may be logged for model improvement and human review with no opt-out or ZDR. Reviewed 2026-12-10. | noncompliant |
 | baseten (Model APIs) | Baseten Labs, Inc., US | [Shared endpoint, multi-cloud, regions can change](https://docs.baseten.co/inference/model-apis/overview); US-only requires a support-enabled Model APIs compliance policy | [Terms §6.3](https://www.baseten.co/terms-and-conditions/) prohibits training on Customer Content, including Model Outputs; [Security Practices](https://www.baseten.co/security-practices/) commit Model APIs to ZDR for all inputs and outputs. Reviewed 2026-11-20. | compliant, ZDR |
 | exa (web tools) | Exa, US | US company | Account ZDR enabled, confirmed by account owner 2026-09-27. [ZDR availability](https://exa.ai/docs/admin/security/zero-data-retention) covers Search and Contents, but explicitly excludes Answer; Research is not listed. Without ZDR, [Exa's privacy policy](https://exa.ai/privacy-policy) permits use of query data to train models. | Search and Contents: `allowlist`; Answer and Research: not usable |
 
@@ -64,3 +67,5 @@ If you're a Speedshop customer, in the absence of any other agreement between us
 OpenAI offers [US regional processing through `https://us.api.openai.com/v1`](https://developers.openai.com/api/docs/guides/your-data) for supported API endpoints and models, subject to account eligibility and regional configuration. We do not currently use this endpoint because it is not available for our ChatGPT Pro subscription workloads (Sign in with ChatGPT).
 
 Anthropic offers [US-only inference controls for its first-party API](https://platform.claude.com/docs/en/manage-claude/data-residency): `inference_geo: "us"` on Claude 4.6 and later, with workspace-level restrictions available to enforce US-only routing. These API controls are not currently available to us for Claude Max subscription workloads, including Pi's Claude Code provider.
+
+Google offers US multi-region processing on Vertex AI (`google-vertex`), but US-only inference controls are not available for personal Google AI Ultra subscriptions (`agy cli`) or standard Gemini API key workloads.
