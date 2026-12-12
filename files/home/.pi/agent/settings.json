@@ -30,7 +30,7 @@
   ],
   "enabledModels": [
     "openai/gpt-6.2-sol:medium",
-    "openai/gpt-6.2-astra:low",
+    "openai/gpt-6.3-astra:low",
     "openai/gpt-6-luna:xhigh",
     "openai/gpt-6.1-terra:medium",
     "baseten/deepseek-ai/DeepSeek-V4.1-Flash-1017",
@@ -47,16 +47,16 @@
         "thinking": "medium"
       },
       "reviewer": {
-        "model": "openai/gpt-6.2-astra",
+        "model": "openai/gpt-6.3-astra",
         "thinking": "xhigh"
       },
       "oracle": {
         "tools": ["read", "grep", "find", "ls", "bash", "mcp"],
-        "model": "openai/gpt-6.2-astra",
+        "model": "openai/gpt-6.3-astra",
         "thinking": "xhigh"
       },
       "advisor": {
-        "model": "openai/gpt-6.2-astra",
+        "model": "openai/gpt-6.3-astra",
         "thinking": "xhigh"
       },
       "scout": {

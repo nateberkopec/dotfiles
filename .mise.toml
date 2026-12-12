@@ -10,7 +10,7 @@ dfr = "./bin/dotf run"
 node = "26.14.0"
 "github:aubepkg/aube" = "2.11.3"
 "npm:typescript" = "7.0.2"
-"npm:@earendil-works/pi-coding-agent" = "1.9.0"
+"npm:@earendil-works/pi-coding-agent" = "1.10.0"
 jactionlint = "2.7.1"
 
 [deps.bundler]
