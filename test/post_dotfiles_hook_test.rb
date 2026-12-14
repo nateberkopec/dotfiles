@@ -28,7 +28,9 @@ class PostDotfilesHookTest < Minitest::Test
       FileUtils.mkdir_p([File.dirname(plist), File.dirname(hook_source), File.dirname(sync_script), bin])
       File.write(plist, "legacy")
       omniwm_plist = File.join(home, "Library/LaunchAgents/dev.mise.omniwm.plist")
+      thaw_plist = File.join(home, "Library/LaunchAgents/dev.mise.thaw.plist")
       File.write(omniwm_plist, "managed")
+      File.write(thaw_plist, "managed")
       File.write(hook_source, "managed hook")
       FileUtils.cp(File.expand_path("../bin/lib/sync-git-hooks.sh", __dir__), sync_script)
       write_command(bin, "uname", "echo Darwin")
@@ -50,9 +52,13 @@ class PostDotfilesHookTest < Minitest::Test
       assert status.success?, stderr
       refute File.exist?(plist)
       expected_launchctl = "bootout gui/#{Process.uid}/com.user.woodblock-wallpaper\n"
-      expected_launchctl += "bootout gui/#{Process.uid}/dev.mise.omniwm\n" unless admin
+      unless admin
+        expected_launchctl += "bootout gui/#{Process.uid}/dev.mise.omniwm\n"
+        expected_launchctl += "bootout gui/#{Process.uid}/dev.mise.thaw\n"
+      end
       assert_equal expected_launchctl, File.read(launchctl_trace)
       assert_equal admin, File.exist?(omniwm_plist)
+      assert_equal admin, File.exist?(thaw_plist)
       refute File.exist?(mise_trace)
       assert_equal "managed hook", File.read(File.join(home, ".git-hooks/commit-msg"))
     end

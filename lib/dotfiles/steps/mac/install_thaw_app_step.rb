@@ -18,7 +18,7 @@ class Dotfiles::Step::InstallThawAppStep < Dotfiles::Step
     image = temp_path("thaw-release.dmg")
     download_image(image)
     install_app(image)
-    add_notice(title: "Thaw setup", message: "Open Thaw, grant Accessibility, and turn on launch at login. Dotfiles sync your menu bar profile.")
+    add_notice(title: "Thaw setup", message: "Open Thaw and grant Accessibility. Dotfiles launch Thaw at login and sync your menu bar profile.")
   ensure
     @system.rm_rf(image) if image
   end

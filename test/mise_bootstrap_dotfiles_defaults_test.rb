@@ -81,6 +81,11 @@ class MiseBootstrapDotfilesDefaultsTest < Minitest::Test
     assert_equal tool.fetch("version"), admin_lock.fetch("tools").fetch("github:BarutSRB/OmniWM").first.fetch("version")
     assert_equal "~/.local/share/dotfiles/launch-omniwm", agent.fetch("program")
     assert_equal true, agent.fetch("run_at_load")
+
+    refute config.dig("bootstrap", "macos", "launchd", "agents").key?("thaw")
+    thaw_agent = admin_config.dig("bootstrap", "macos", "launchd", "agents", "thaw")
+    assert_equal "~/.local/share/dotfiles/launch-thaw", thaw_agent.fetch("program")
+    assert_equal true, thaw_agent.fetch("run_at_load")
   end
 
   def test_wires_drift_hooks

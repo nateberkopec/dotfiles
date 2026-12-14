@@ -16,9 +16,10 @@ launchctl bootout "gui/$(id -u)/$legacy_wallpaper_label" 2>/dev/null || true
 rm -f "$HOME/Library/LaunchAgents/$legacy_wallpaper_label.plist"
 
 if ! id -Gn | tr ' ' '\n' | grep -qx admin; then
-    omniwm_label="dev.mise.omniwm"
-    launchctl bootout "gui/$(id -u)/$omniwm_label" 2>/dev/null || true
-    rm -f "$HOME/Library/LaunchAgents/$omniwm_label.plist"
+    for admin_label in dev.mise.omniwm dev.mise.thaw; do
+        launchctl bootout "gui/$(id -u)/$admin_label" 2>/dev/null || true
+        rm -f "$HOME/Library/LaunchAgents/$admin_label.plist"
+    done
 fi
 
 orbstack_completions="/Applications/OrbStack.app/Contents/Resources/completions/fish"
