@@ -41,6 +41,12 @@ items:
     hook:
       type: launch_agent
       label: dev.mise.omniwm
+  thaw:
+    source: files/home/.local/share/dotfiles/launch-thaw
+    target: .local/share/dotfiles/launch-thaw
+    hook:
+      type: launch_agent
+      label: dev.mise.thaw
   time-machine:
     source: files/home/.local/share/dotfiles/run-time-machine-backup.fish
     target: .local/share/dotfiles/run-time-machine-backup.fish

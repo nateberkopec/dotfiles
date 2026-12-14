@@ -7,3 +7,9 @@ program = "~/.local/share/dotfiles/launch-omniwm"
 run_at_load = true
 stdout_path = "~/Library/Logs/omniwm-launcher.out.log"
 stderr_path = "~/Library/Logs/omniwm-launcher.err.log"
+
+[bootstrap.macos.launchd.agents.thaw]
+program = "~/.local/share/dotfiles/launch-thaw"
+run_at_load = true
+stdout_path = "~/Library/Logs/thaw-launcher.out.log"
+stderr_path = "~/Library/Logs/thaw-launcher.err.log"

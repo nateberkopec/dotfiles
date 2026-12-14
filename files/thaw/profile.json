@@ -507,8 +507,8 @@
     "showOnHover": false,
     "showOnScroll": true,
     "tempShowInterval": 15,
-    "useIceBar": false,
-    "useIceBarOnlyOnNotchedDisplay": false
+    "useIceBar": true,
+    "useIceBarOnlyOnNotchedDisplay": true
   },
   "globalDisplayConfiguration": {
     "alwaysShowHiddenItems": false,
@@ -516,7 +516,7 @@
     "iceBarLayout": 0,
     "iceBarLocation": 0,
     "itemSpacingOffset": 0,
-    "useIceBar": false
+    "useIceBar": true
   },
   "hotkeys": {},
   "id": "3351F3CA-0634-4FC0-BA1E-4D8C83032275",
@@ -539,7 +539,6 @@
         "com.openai.codex:ChatGPT"
       ],
       "hidden": [
-        "net.domzilla.caffeine:Item-0",
         "com.apple.MenuBarAgent:com.apple.menuextra.wifi",
         "com.apple.campo:Spotlight",
         "anomaly.hex:Hex",
@@ -564,6 +563,7 @@
         "com.apple.controlcenter:FocusModes"
       ],
       "visible": [
+        "net.domzilla.caffeine:Item-0",
         "com.apple.MenuBarAgent:com.apple.menuextra.screen-mirroring",
         "com.apple.TextInputMenuAgent:Item-0",
         "com.steipete.codexbar:CodexBar.StatusItem",
@@ -613,14 +613,14 @@
       "com.zeitalabs.jottleai:Item-0": "hidden",
       "dev.kdrag0n.MacVirt:Item-0": "hidden",
       "io.tailscale.ipn.macsys:Item-0": "hidden",
-      "net.domzilla.caffeine:Item-0": "hidden",
+      "net.domzilla.caffeine:Item-0": "visible",
       "org.videolan.vlc:statusBarItem": "hidden",
       "ru.keepcoder.Telegram:Item-0": "hidden",
       "us.zoom.xos:Item-0": "hidden"
     },
     "newItemsPlacement": {
       "relation": "sectionDefault",
-      "sectionKey": "hidden"
+      "sectionKey": "visible"
     },
     "pinnedAlwaysHiddenBundleIDs": [],
     "pinnedHiddenBundleIDs": [],
@@ -635,7 +635,6 @@
         "com.openai.codex:ChatGPT"
       ],
       "hidden": [
-        "net.domzilla.caffeine:Item-0",
         "com.apple.MenuBarAgent:com.apple.menuextra.wifi",
         "com.apple.campo:Spotlight",
         "anomaly.hex:Hex",
@@ -660,6 +659,7 @@
         "com.apple.controlcenter:FocusModes"
       ],
       "visible": [
+        "net.domzilla.caffeine:Item-0",
         "com.apple.MenuBarAgent:com.apple.menuextra.screen-mirroring",
         "com.apple.TextInputMenuAgent:Item-0",
         "com.steipete.codexbar:CodexBar.StatusItem",
@@ -673,7 +673,7 @@
       ]
     }
   },
-  "modifiedAt": "2026-11-20T06:11:36Z",
+  "modifiedAt": "2026-12-14T10:15:00Z",
   "name": "Nate",
   "spacingApplyMode": "relaunchApps",
   "unconfirmedSpacingProfileScope": "activeProfile"

@@ -1,0 +1,7 @@
+#!/bin/bash
+
+set -eu
+
+app="/Applications/Thaw.app"
+[[ -d "$app" ]] || exit 0
+exec /usr/bin/open "$app"
