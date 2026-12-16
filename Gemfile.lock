@@ -7,7 +7,7 @@ GEM
       path_expander (~> 2.0)
       prism (~> 1.7)
       sexp_processor (~> 4.17)
-    drb (2.2.3)
+    drb (2.3.0)
     erubi (1.13.1)
     flay (2.14.5)
       erubi (~> 1.10)
@@ -18,7 +18,7 @@ GEM
       path_expander (~> 2.0)
       prism (>= 1.9, < 3)
       sexp_processor (~> 4.8)
-    json (3.2.0)
+    json (3.3.0)
     language_server-protocol (3.17.0.6)
     lint_roller (1.1.0)
     minitest (6.1.0)
@@ -28,13 +28,13 @@ GEM
     parser (3.3.14.0)
       ast (~> 2.4.1)
       racc
-    path_expander (2.0.1)
+    path_expander (2.0.2)
     prism (1.9.0)
     racc (1.8.1)
     rainbow (3.1.1)
     rake (13.4.2)
     regexp_parser (2.13.4)
-    rexml (3.4.5)
+    rexml (3.4.7)
     rubocop (1.91.0)
       json (>= 2.3)
       language_server-protocol (~> 3.17.0.2)
@@ -90,4 +90,4 @@ DEPENDENCIES
   toml-rb
 
 BUNDLED WITH
-  4.1.1
+  4.1.2

@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "devDependencies": {
-    "oxfmt": "0.81.0",
-    "oxlint": "1.96.0",
-    "typebox": "1.4.8"
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
+    "typebox": "1.4.9"
   }
 }
