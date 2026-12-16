@@ -37,6 +37,7 @@ class SafetyEnvironmentTest < Minitest::Test
       write_executable(shims, "npx", "#!/bin/sh\n")
 
       env = {
+        "AUBE_SHIM_DIR" => nil,
         "BASH_ENV" => bash_env,
         "BASH_SAFETY_SCRIPT" => SCRIPT,
         "BASH_SAFETY_LOADS" => loads,

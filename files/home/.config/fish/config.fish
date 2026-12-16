@@ -22,9 +22,20 @@ function fish_greeting
         end
     end
 
-    set -l fish_bin (status fish-path)
-    command "$fish_bin" --no-config --command 'source "$__fish_config_dir/functions/__dotf_refresh_update_notice.fish"; __dotf_refresh_update_notice' >/dev/null 2>&1 &
-    disown $last_pid 2>/dev/null
+    set -l should_refresh 1
+    set -l checked_at "$state_home/dotfiles/checked-at"
+    if test -f "$checked_at"; and read -l last_check <"$checked_at"; and string match --quiet --regex '^\d+$' "$last_check"
+        set -l now (date +%s)
+        if test (math "$now - $last_check") -lt 300
+            set should_refresh 0
+        end
+    end
+
+    if test $should_refresh -eq 1
+        set -l fish_bin (status fish-path)
+        command "$fish_bin" --no-config --command 'source "$__fish_config_dir/functions/__dotf_refresh_update_notice.fish"; __dotf_refresh_update_notice' >/dev/null 2>&1 &
+        disown $last_pid 2>/dev/null
+    end
     return 0
 end
 
@@ -45,8 +56,8 @@ set -x FZF_ALT_C_COMMAND "fd --type d --hidden --follow --exclude .git"
 set -x FZF_ALT_C_OPTS "--preview 'eza --tree --color=always --level=2 -- {}'"
 set -x AGENT_CMD "pi"
 set -gx CLAUDE_CODE_DISABLE_AUTO_MEMORY 1
-set -Ux HOMEBREW_AUTO_UPDATE_SECS 604800
-set -Ux HOMEBREW_NO_REQUIRE_TAP_TRUST 1
+set -gx HOMEBREW_AUTO_UPDATE_SECS 604800
+set -gx HOMEBREW_NO_REQUIRE_TAP_TRUST 1
 
 # Suppress pi's startup update/package-update notices for normal agent sessions.
 # Leave package-management subcommands online so `pi update` still works.
@@ -80,8 +91,12 @@ end
 if command -v mise >/dev/null 2>&1
   mise activate fish --no-hook-env | source
   mise hook-env -s fish | source
-  if command -q aube
-    aube activate fish | source
+  if not set -q AUBE_SHIM_DIR; or not test -x "$AUBE_SHIM_DIR/node" -a -x "$AUBE_SHIM_DIR/npm"
+    if command -q aube
+      aube activate fish | source
+    end
+  end
+  if set -q AUBE_SHIM_DIR; and test -d "$AUBE_SHIM_DIR"
     set -gx PATH $AUBE_SHIM_DIR (string match -v -- $AUBE_SHIM_DIR $PATH)
   end
 
@@ -92,23 +107,27 @@ if command -v mise >/dev/null 2>&1
   set -gx PATH ~/.cargo/bin $PATH
 end
 
-if status is-interactive; and command -v bat >/dev/null 2>&1
-  set -gx MANPAGER "sh -c 'col -bx | bat -l man -p'"
-  set -gx MANROFFOPT "-c"
-end
-
-zoxide init fish | source
-complete -c z -f -k -a "(zoxide query -l)"
-alias cd z
-abbr be "bundle exec"
-abbr cc "claude --allow-dangerously-skip-permissions"
-alias cat bat
-alias ls eza
-alias ll "eza -la"
-alias tree "eza --tree"
-fzf --fish | source
-if command -v broot >/dev/null 2>&1
-  broot --print-shell-function fish | source
+if status is-interactive
+  if command -v bat >/dev/null 2>&1
+    set -gx MANPAGER "sh -c 'col -bx | bat -l man -p'"
+    set -gx MANROFFOPT "-c"
+  end
+  zoxide init fish | source
+  complete -c z -f -k -a "(zoxide query -l)"
+  alias cd z
+  abbr be "bundle exec"
+  abbr cc "claude --allow-dangerously-skip-permissions"
+  alias cat bat
+  alias ls eza
+  alias ll "eza -la"
+  alias tree "eza --tree"
+  fzf --fish | source
+  if command -v broot >/dev/null 2>&1
+    broot --print-shell-function fish | source
+  end
+  if command -v starship >/dev/null 2>&1
+    starship init fish | source
+  end
 end
 
 function mosh
@@ -124,10 +143,5 @@ end
 
 if set -l try_bin (command -s try)
   env SHELL=(status fish-path) "$try_bin" init ~/src/tries | source
-end
-
-# starship prompt
-if command -v starship >/dev/null 2>&1
-  starship init fish | source
 end
 
