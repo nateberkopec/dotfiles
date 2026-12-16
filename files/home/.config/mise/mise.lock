@@ -631,19 +631,17 @@ url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellche
 url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569010"
 
 [[tools.spinel]]
-version = "1c84866b3acaaa6c568c3f239d3f4836f43c5bbb"
+version = "44ad8fbc3c849ef3772658030c675ea7ca98e649"
 backend = "http:spinel"
 
 [tools.spinel.options]
 strip_components = "1"
 
 [tools.spinel."platforms.linux-x64"]
-checksum = "sha256:89708966ddab17a55437637d669e0a3dbe381f88b4b0dca6d884d0160fe7b115"
-url = "https://github.com/matz/spinel/archive/1c84866b3acaaa6c568c3f239d3f4836f43c5bbb.tar.gz"
+url = "https://github.com/matz/spinel/archive/44ad8fbc3c849ef3772658030c675ea7ca98e649.tar.gz"
 
 [tools.spinel."platforms.macos-arm64"]
-checksum = "sha256:89708966ddab17a55437637d669e0a3dbe381f88b4b0dca6d884d0160fe7b115"
-url = "https://github.com/matz/spinel/archive/1c84866b3acaaa6c568c3f239d3f4836f43c5bbb.tar.gz"
+url = "https://github.com/matz/spinel/archive/44ad8fbc3c849ef3772658030c675ea7ca98e649.tar.gz"
 
 [[tools."spinel:tobi/try"]]
 version = "1.10.1"
