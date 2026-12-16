@@ -66,7 +66,7 @@ minimum_release_age = "0d"
 strip_components = 1
 bin_path = "bin"
 depends = ["ruby"]
-postinstall = 'cd "$MISE_TOOL_INSTALL_PATH" && make deps && make -j2 COPT="-O2 -D_GNU_SOURCE"'
+postinstall = 'cd "$MISE_TOOL_INSTALL_PATH" && make deps && make -j2 COPT="-O2 -D_GNU_SOURCE" SQLITE3_AVAILABLE=no'
 
 [tools."spinel:tobi/try"]
 version = "1.10.1"
