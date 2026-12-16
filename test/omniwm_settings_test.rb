@@ -49,6 +49,11 @@ class OmniWMSettingsTest < Minitest::Test
       "moveColumn.left" => "Control+Option+H",
       "moveColumn.right" => "Control+Option+L",
       "balanceSizes" => "Option+Shift+B",
+      "centerColumn" => "Option+C",
+      "cycleSizeForward" => "Option+R",
+      "cycleSizeBackward" => "Option+Shift+R",
+      "toggleColumnTabbed" => "Option+W",
+      "toggleOverview" => "Option+O",
       "toggleContainerFullPrimarySpan" => "Option+Shift+F",
       "toggleWorkspaceLayout" => "Hyper+T",
       "toggleFullscreen" => "Hyper+F",
@@ -67,13 +72,13 @@ class OmniWMSettingsTest < Minitest::Test
   def disabled_hotkey_ids
     %w[
       focusPrevious moveColumnToWorkspaceUp moveColumnToWorkspaceDown focusMonitorLast
-      moveColumnToFirst moveColumnToLast toggleColumnTabbed focusColumnFirst focusColumnLast
+      moveColumnToFirst moveColumnToLast focusColumnFirst focusColumnLast
       focusColumn.0 focusColumn.1 focusColumn.2 focusColumn.3 focusColumn.4 focusColumn.5
-      focusColumn.6 focusColumn.7 focusColumn.8 cycleSizeForward cycleSizeBackward
+      focusColumn.6 focusColumn.7 focusColumn.8
       expandContainerToAvailablePrimarySpan resetWindowSecondarySpan
       resizeContainerPrimarySpan.shrink resizeContainerPrimarySpan.grow
       resizeWindowSecondarySpan.shrink resizeWindowSecondarySpan.grow
-      raiseAllFloatingWindows openMenuAnywhere toggleQuakeTerminal toggleOverview
+      raiseAllFloatingWindows openMenuAnywhere toggleQuakeTerminal
     ]
   end
 

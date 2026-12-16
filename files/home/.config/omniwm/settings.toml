@@ -52,7 +52,7 @@ top = 0.0
 
 [general]
 animationSpeed = 1.0
-animationsEnabled = true
+animationsEnabled = false
 defaultLayoutType = "niri"
 hotkeysEnabled = true
 hyperKeyModifiers = "Control+Option+Shift+Command"
@@ -102,9 +102,9 @@ enabled = false
 appFolders = []
 cliFolders = []
 entries = []
-shell = "system"
+shell = "fish"
 shellExecutable = ""
-terminal = "terminal"
+terminal = "ghostty"
 
 [mouseWarp]
 constrainToArrangement = false
@@ -162,7 +162,7 @@ animationDuration = 0.2
 autoHide = false
 backgroundBlurRadius = 0
 backgroundEffect = "standardBlur"
-enabled = true
+enabled = false
 heightPercent = 50.0
 monitorMode = "focusedWindow"
 opacity = 1.0
@@ -603,7 +603,7 @@ binding = "Unassigned"
 id = "focusWindowOrWorkspaceUp"
 
 [[hotkeys]]
-binding = "Unassigned"
+binding = "Option+C"
 id = "centerColumn"
 
 [[hotkeys]]
@@ -779,7 +779,7 @@ binding = "Unassigned"
 id = "moveColumnToLast"
 
 [[hotkeys]]
-binding = "Unassigned"
+binding = "Option+W"
 id = "toggleColumnTabbed"
 
 [[hotkeys]]
@@ -899,11 +899,11 @@ binding = "Unassigned"
 id = "moveColumnToIndex.9"
 
 [[hotkeys]]
-binding = "Unassigned"
+binding = "Option+R"
 id = "cycleSizeForward"
 
 [[hotkeys]]
-binding = "Unassigned"
+binding = "Option+Shift+R"
 id = "cycleSizeBackward"
 
 [[hotkeys]]
@@ -1143,7 +1143,7 @@ binding = "Hyper+T"
 id = "toggleWorkspaceLayout"
 
 [[hotkeys]]
-binding = "Unassigned"
+binding = "Option+O"
 id = "toggleOverview"
 
 [[hotkeys]]
