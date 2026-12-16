@@ -1,5 +1,5 @@
 class Dotfiles::Migration::RemoveCua < Dotfiles::Migration
-  VERSION = 202612160001
+  VERSION = 202612160002
   TOOL = "github:trycua/cua".freeze
   LABEL = "dev.mise.cua-driver".freeze
 
