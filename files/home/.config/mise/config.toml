@@ -91,6 +91,7 @@ AUBE_SHIM_DIR = "{{env.HOME}}/.local/share/aube/shims"
 AUBE_SECURITY_SCANNER = "{{env.HOME}}/.config/aube/socket-security-scanner.mjs"
 BASH_ENV = "{{env.HOME}}/.config/bash/safety.bash"
 CARGO_HTTP_TIMEOUT = "30"
+LG_CONFIG_FILE = "{{env.HOME}}/.config/lazygit/config.yml"
 
 # Desktop packages (1password and google-chrome) retain specialized installers.
 # docker.io stays conditional to preserve other installations.
