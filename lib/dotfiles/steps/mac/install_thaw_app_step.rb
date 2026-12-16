@@ -1,7 +1,7 @@
 class Dotfiles::Step::InstallThawAppStep < Dotfiles::Step
   DESCRIPTION = "Installs the pinned Thaw release on admin macOS machines.".freeze
-  VERSION = "3.0.0-beta.6".freeze
-  SHA256 = "bc77604fb0af7427b6468a6bce307f5edee790172b1f28a65b8e616deff80602".freeze
+  VERSION = "3.0.0".freeze
+  SHA256 = "2fd03636658c1ff39a58ce05a88a43e52abdd79552067b31aadaf116f14dbcb6".freeze
   URL = "https://github.com/thaw-app/Thaw/releases/download/#{VERSION}/Thaw.dmg".freeze
 
   macos_only
