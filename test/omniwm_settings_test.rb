@@ -8,13 +8,15 @@ class OmniWMSettingsTest < Minitest::Test
   end
 
   def test_disables_unused_default_hotkeys
-    disabled_hotkey_ids.each do |id|
-      assert_equal "Unassigned", hotkeys.fetch(id)
-    end
+    disabled_hotkey_ids.each { |id| assert_equal "Unassigned", hotkeys.fetch(id, "Unassigned") }
+    # OmniWM 0.9.5 assigns defaults to undo/redo when omitted from hotkeys.
+    assert_equal "Unassigned", hotkeys.fetch("undo")
+    assert_equal "Unassigned", hotkeys.fetch("redo")
   end
 
   def test_uses_monitor_specific_automatic_column_widths
-    refute settings.fetch("niri").key?("defaultContainerPrimarySpan")
+    assert_equal "auto", settings.dig("niri", "defaultContainerPrimarySpan")
+    assert_equal true, settings.dig("niri", "fitToVisibleContainerCount")
     assert_equal 3, visible_container_counts.fetch("DELL G3223Q")
     assert_equal 2, visible_container_counts.fetch("Built-in Retina Display")
   end
@@ -23,12 +25,19 @@ class OmniWMSettingsTest < Minitest::Test
     assert_equal true, settings.dig("workspaceBar", "hideInNativeFullscreen")
   end
 
+  def test_preserves_custom_preferences_workspaces_and_app_rules
+    assert_equal({"animationsEnabled" => false, "ipcEnabled" => true, "updateChecksEnabled" => false}, settings.fetch("general"))
+    assert_equal({"shell" => "fish", "terminal" => "ghostty"}, settings.fetch("launcher"))
+    assert_equal false, settings.dig("quakeTerminal", "enabled")
+    assert_equal [1.0, 4.0], [settings.dig("borders", "width"), settings.dig("gaps", "size")]
+    assert_equal %w[1 2 3 4 5 6 7], settings.fetch("workspaces").map { |ws| ws.fetch("name") }
+    refute_includes settings.fetch("appRules").map { |rule| rule.fetch("bundleId") }, "company.thebrowser.dia"
+  end
+
   private
 
   def hotkeys
-    @hotkeys ||= settings.fetch("hotkeys").to_h do |hotkey|
-      [hotkey.fetch("id"), hotkey.fetch("binding")]
-    end
+    @hotkeys ||= settings.fetch("hotkeys").to_h { |hotkey| [hotkey.fetch("id"), hotkey.fetch("binding")] }
   end
 
   def expected_hotkeys
@@ -49,7 +58,7 @@ class OmniWMSettingsTest < Minitest::Test
       "moveColumn.left" => "Control+Option+H",
       "moveColumn.right" => "Control+Option+L",
       "balanceSizes" => "Option+Shift+B",
-      "centerColumn" => "Option+C",
+      "alignColumn.center" => "Option+C",
       "cycleSizeForward" => "Option+R",
       "cycleSizeBackward" => "Option+Shift+R",
       "toggleColumnTabbed" => "Option+W",
@@ -78,13 +87,11 @@ class OmniWMSettingsTest < Minitest::Test
       expandContainerToAvailablePrimarySpan resetWindowSecondarySpan
       resizeContainerPrimarySpan.shrink resizeContainerPrimarySpan.grow
       resizeWindowSecondarySpan.shrink resizeWindowSecondarySpan.grow
-      raiseAllFloatingWindows openMenuAnywhere toggleQuakeTerminal
+      raiseAllFloatingWindows openMenuAnywhere toggleQuakeTerminal undo redo
     ]
   end
 
   def visible_container_counts
-    settings.fetch("monitorNiriOverrides").to_h do |monitor|
-      [monitor.fetch("monitorName"), monitor.fetch("visibleContainerCount")]
-    end
+    settings.fetch("monitorNiriOverrides").to_h { |m| [m.fetch("monitorName"), m.fetch("visibleContainerCount")] }
   end
 end
