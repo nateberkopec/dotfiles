@@ -3,7 +3,8 @@ class Dotfiles::Migration::MigrateOmniWMToLuau < Dotfiles::Migration
   LEGACY_SETTINGS_FILES = [
     ".config/omniwm/settings.toml",
     ".config/omniwm/settings.toml.pre-v2",
-    ".config/omniwm/settings.toml.pre-v5"
+    ".config/omniwm/settings.toml.pre-v5",
+    ".config/omniwm/shell/shell.toml"
   ].freeze
   STOP_OMNIWM_SCRIPT = "pkill -x OmniWM 2>/dev/null || true; for _ in 1 2 3 4 5 6 7 8 9 10; do pgrep -x OmniWM >/dev/null || break; sleep 0.5; done"
 

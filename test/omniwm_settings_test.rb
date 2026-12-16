@@ -25,6 +25,13 @@ class OmniWMSettingsTest < Minitest::Test
     assert_equal true, settings.dig("workspaceBar", "hideInNativeFullscreen")
   end
 
+  def test_keeps_native_macos_menu_bar_visible_with_non_full_width_shell_bar
+    profile = shell_settings.dig("profiles", "default")
+    assert_equal({"fullWidth" => false, "position" => "overlappingMenuBar"}, profile.fetch("workspaceBar"))
+    built_in = profile.fetch("monitorBarOverrides").find { |m| m.fetch("monitorName") == "Built-in Retina Display" }
+    assert_equal "fillLeftOfNotch", built_in.fetch("notchMode")
+  end
+
   def test_preserves_custom_preferences_workspaces_and_app_rules
     assert_equal({"animationsEnabled" => false, "ipcEnabled" => true, "updateChecksEnabled" => false}, settings.fetch("general"))
     assert_equal({"shell" => "fish", "terminal" => "ghostty"}, settings.fetch("launcher"))

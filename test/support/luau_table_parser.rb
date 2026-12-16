@@ -4,12 +4,20 @@ class LuauTableParser
   class ParseError < StandardError; end
 
   SETTINGS_PATTERN = /\A--!strict\s+local\s+settings\s*:\s*OmniWMSettings\s*=\s*(\{.*\})\s+return\s+settings\s*\z/m
+  RETURN_TABLE_PATTERN = /\Areturn\s+(\{.*\})\s*\z/m
   UNESCAPE = {"\"" => "\"", "\\" => "\\", "n" => "\n", "t" => "\t", "r" => "\r"}.freeze
 
   def self.parse_settings(source)
-    match = SETTINGS_PATTERN.match(source)
-    raise ParseError, "Expected --!strict OmniWMSettings assignment returning settings" unless match
+    parse_matching(source, SETTINGS_PATTERN, "Expected --!strict OmniWMSettings assignment returning settings")
+  end
 
+  def self.parse_return_table(source)
+    parse_matching(source, RETURN_TABLE_PATTERN, "Expected Luau file returning a table literal")
+  end
+
+  def self.parse_matching(source, pattern, message)
+    match = pattern.match(source)
+    raise ParseError, message unless match
     new(match[1]).parse
   end
 
