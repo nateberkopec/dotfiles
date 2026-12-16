@@ -8,11 +8,12 @@ class OrbStackCliSystemTest < Minitest::Test
     @mise = ENV.fetch("PATH").split(File::PATH_SEPARATOR).map { |path| File.join(path, "mise") }.find { |path| File.executable?(path) }
     @config = File.join(@directory, "config.toml")
     @data = File.join(@directory, "data")
+    @registry = File.expand_path("../files/home/.config/mise/aqua-registry.yaml", __dir__)
     @tool = TomlRB.load_file(File.expand_path("../files/home/.config/mise/config.toml", __dir__)).fetch("tools").fetch("aqua:dotfiles/orbstack").except("os", "arch")
     @install = File.join(@data, "installs/aqua-dotfiles-orbstack", @tool.fetch("version"))
     @active = File.join(@directory, ".orbstack/bin")
     FileUtils.mkdir_p([@install, @active])
-    File.write(@config, TomlRB.dump({"tools" => {"aqua:dotfiles/orbstack" => @tool}}))
+    File.write(@config, TomlRB.dump({"settings" => {"aqua" => {"registries" => [@registry]}}, "tools" => {"aqua:dotfiles/orbstack" => @tool}}))
     @env = {"HOME" => @directory, "PATH" => "/usr/bin:/bin", "MISE_DATA_DIR" => @data,
             "MISE_CONFIG_DIR" => File.join(@directory, "config"), "MISE_CACHE_DIR" => File.join(@directory, "cache"),
             "MISE_STATE_DIR" => File.join(@directory, "state"), "MISE_GLOBAL_CONFIG_FILE" => @config,
