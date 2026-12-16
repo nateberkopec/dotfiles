@@ -65,24 +65,6 @@ if [[ -f "$HOME/.config/bash/safety.bash" ]]; then
   source "$HOME/.config/bash/safety.bash"
 fi
 
-_apply_mise_network_status() {
-  if [[ -f /tmp/mise_network_status ]]; then
-    if [[ "$(</tmp/mise_network_status)" == "offline" ]]; then
-      export MISE_OFFLINE=1
-    else
-      unset MISE_OFFLINE
-    fi
-  fi
-}
-
-if [[ $- == *i* ]]; then
-  if [[ -n "${PROMPT_COMMAND:-}" ]]; then
-    PROMPT_COMMAND="_apply_mise_network_status; $PROMPT_COMMAND"
-  else
-    PROMPT_COMMAND="_apply_mise_network_status"
-  fi
-fi
-
 if command -v zoxide >/dev/null 2>&1; then
   eval "$(zoxide init bash)"
   alias cd='z'

@@ -27,8 +27,13 @@ _path_force_prepend() {
   export PATH="$dir${remainder:+:$remainder}"
 }
 
-if command -v aube >/dev/null 2>&1; then
-  eval "$(BASH_ENV='' aube activate bash)"
+if [[ -z "${AUBE_SHIM_DIR:-}" || ! -x "$AUBE_SHIM_DIR/node" || ! -x "$AUBE_SHIM_DIR/npm" ]]; then
+  if command -v aube >/dev/null 2>&1; then
+    eval "$(BASH_ENV='' aube activate bash)"
+  fi
+fi
+
+if [[ -n "${AUBE_SHIM_DIR:-}" && -d "$AUBE_SHIM_DIR" ]]; then
   _path_force_prepend "$AUBE_SHIM_DIR"
 fi
 unset -f _path_force_prepend

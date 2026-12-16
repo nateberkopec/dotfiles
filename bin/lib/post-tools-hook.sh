@@ -34,6 +34,12 @@ resolve_tool() {
     return 1
 }
 
+if aube_bin="$(resolve_tool aube)"; then
+    "$aube_bin" activate bash >/dev/null
+elif command -v aube >/dev/null 2>&1; then
+    aube activate bash >/dev/null
+fi
+
 write_fish_completion() {
     local name="$1"
     shift
@@ -62,7 +68,6 @@ write_fish_completion rg --generate complete-fish
 write_fish_completion fd --gen-completions fish
 write_fish_completion bat --completion fish
 write_fish_completion starship completions fish
-
 [ "$(uname -s)" = "Darwin" ] || exit 0
 
 label="gui/$(id -u)/dev.mise.activity-recall"
