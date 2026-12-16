@@ -46,7 +46,11 @@ else
   export GIT_EDITOR="true"
 fi
 
-export FZF_DEFAULT_COMMAND="fd --type f"
+export FZF_DEFAULT_COMMAND="fd --type f --hidden --follow --exclude .git"
+export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers --line-range=:200 -- {}'"
+export FZF_ALT_C_COMMAND="fd --type d --hidden --follow --exclude .git"
+export FZF_ALT_C_OPTS="--preview 'eza --tree --color=always --level=2 -- {}'"
 export AGENT_CMD="pi"
 
 # Activate mise early so cargo/gem/npm tools are available.
@@ -85,6 +89,10 @@ if command -v zoxide >/dev/null 2>&1; then
 fi
 
 if [[ $- == *i* ]]; then
+  if command -v bat >/dev/null 2>&1; then
+    export MANPAGER="sh -c 'col -bx | bat -l man -p'"
+    export MANROFFOPT="-c"
+  fi
   alias be='bundle exec'
   alias cc='claude --allow-dangerously-skip-permissions'
   alias cat='bat'

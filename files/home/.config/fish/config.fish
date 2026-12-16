@@ -38,7 +38,11 @@ else
   set -x VISUAL true
   set -x GIT_EDITOR true
 end
-set -x FZF_DEFAULT_COMMAND "fd --type f"
+set -x FZF_DEFAULT_COMMAND "fd --type f --hidden --follow --exclude .git"
+set -x FZF_CTRL_T_COMMAND "$FZF_DEFAULT_COMMAND"
+set -x FZF_CTRL_T_OPTS "--preview 'bat --color=always --style=numbers --line-range=:200 -- {}'"
+set -x FZF_ALT_C_COMMAND "fd --type d --hidden --follow --exclude .git"
+set -x FZF_ALT_C_OPTS "--preview 'eza --tree --color=always --level=2 -- {}'"
 set -x AGENT_CMD "pi"
 set -gx CLAUDE_CODE_DISABLE_AUTO_MEMORY 1
 set -Ux HOMEBREW_AUTO_UPDATE_SECS 604800
@@ -86,6 +90,11 @@ if command -v mise >/dev/null 2>&1
   end
 
   set -gx PATH ~/.cargo/bin $PATH
+end
+
+if status is-interactive; and command -v bat >/dev/null 2>&1
+  set -gx MANPAGER "sh -c 'col -bx | bat -l man -p'"
+  set -gx MANROFFOPT "-c"
 end
 
 zoxide init fish | source
