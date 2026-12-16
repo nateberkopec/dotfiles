@@ -38,8 +38,8 @@ elif command -v sysctl >/dev/null 2>&1; then
 fi
 
 if [[ $- == *i* ]]; then
-  export EDITOR="code --wait"
-  export VISUAL="code --wait"
+  export EDITOR="nvim"
+  export VISUAL="nvim"
 else
   export EDITOR="true"
   export VISUAL="true"

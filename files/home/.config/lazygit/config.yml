@@ -1,0 +1,8 @@
+git:
+  diffRenderers:
+    - type: extDiff
+      command: difft --color=always
+os:
+  editPreset: nvim
+update:
+  method: never

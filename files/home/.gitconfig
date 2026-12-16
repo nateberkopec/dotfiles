@@ -41,9 +41,17 @@
         co = checkout
 [core]
         excludesfile = ~/.gitignore
-	editor = code -w
+[fetch]
+        prune = true
+[merge]
+        conflictStyle = zdiff3
 [pull]
         rebase = false
+[rebase]
+        autoStash = true
+        updateRefs = true
+[rerere]
+        enabled = true
 [init]
         defaultBranch = main
 [branch]
@@ -55,6 +63,7 @@
 [gpg]
 	program = gpg
 [diff]
+        algorithm = histogram
         external = difft
 [hook "ai-assisted"]
 	command = test ! -x ~/.git-hooks/commit-msg || ~/.git-hooks/commit-msg
