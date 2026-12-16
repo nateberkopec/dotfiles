@@ -37,7 +37,8 @@ class McpConfigurationSystemTest < Minitest::Test
       defaults = JSON.parse(@system.read_file(File.join(@home, ".agents/mcp/mcp.json")))
       assert_equal false, defaults.dig("settings", "namespaceProxyTools")
       if @system.macos?
-        assert_equal ["mcp"], defaults.dig("mcpServers", "cua-driver", "args")
+        assert_equal ["activity-recall"], defaults.fetch("mcpServers").keys
+        assert_equal ["exec", "--", "activity-recall", "mcp"], defaults.dig("mcpServers", "activity-recall", "args")
       else
         assert_empty defaults.fetch("mcpServers")
       end

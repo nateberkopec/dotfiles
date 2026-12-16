@@ -1,6 +1,6 @@
 class Dotfiles::Step::InstallMiseAppsStep < Dotfiles::Step
   DESCRIPTION = "Installs mise-managed macOS apps into Applications.".freeze
-  APPS = {"Tinycast" => "github:abue-ammar/tinycast", "CodexBar" => "github:steipete/CodexBar", "Hex" => "github:anomalyco/hex", "OrbStack" => "aqua:dotfiles/orbstack", "CuaDriver" => "github:trycua/cua"}.freeze
+  APPS = {"Tinycast" => "github:abue-ammar/tinycast", "CodexBar" => "github:steipete/CodexBar", "Hex" => "github:anomalyco/hex", "OrbStack" => "aqua:dotfiles/orbstack"}.freeze
 
   macos_only
 
@@ -15,7 +15,6 @@ class Dotfiles::Step::InstallMiseAppsStep < Dotfiles::Step
         next unless install_release(name, tool, destination)
 
         add_notice(title: "OrbStack setup", message: "Open the installed OrbStack app to finish setup and refresh its CLI links.") if name == "OrbStack"
-        add_notice(title: "Cua Driver setup", message: "Grant CuaDriver Accessibility and Screen & System Audio Recording in System Settings, then quit and reopen it. Run cua-driver permissions status to check access.") if name == "CuaDriver"
       end
       execute(command("/usr/bin/xattr", "-dr", "com.apple.quarantine", destination))
     end
@@ -68,7 +67,7 @@ class Dotfiles::Step::InstallMiseAppsStep < Dotfiles::Step
 
   def current_app?(name, destination)
     return false unless app_bundle?(destination)
-    return true unless ["CuaDriver", "Hex", "OrbStack"].include?(name)
+    return true unless ["Hex", "OrbStack"].include?(name)
 
     source = app_source(name, APPS.fetch(name))
     !source.empty? && @system.read_file(File.join(source, "Contents", "Info.plist")) == @system.read_file(File.join(destination, "Contents", "Info.plist"))
