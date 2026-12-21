@@ -54,6 +54,22 @@ checksum = "sha256:fb489929e25e66b8c026a1da8935f68f828134e115a1706f360ed73149b84
 url = "https://github.com/fish-shell/fish-shell/releases/download/4.9.3/fish-4.9.3.pkg"
 url_api = "https://api.github.com/repos/fish-shell/fish-shell/releases/assets/551147059"
 
+[[tools."aqua:openai/codex"]]
+version = "0.179.0"
+backend = "aqua:openai/codex"
+
+[tools."aqua:openai/codex"."platforms.linux-x64"]
+checksum = "sha256:415bdd1152999b6d54c36986fb8f0b6fcf0ed6dfd1fdeab6f3137273cf1eb3cf"
+checksum_source = "mise-versions"
+url = "https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-package-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/898230484"
+
+[tools."aqua:openai/codex"."platforms.macos-arm64"]
+checksum = "sha256:f5ddaf7d46079c0129c96a7f338aaa45720dc01ff0c27354c211e7beeecc9333"
+checksum_source = "mise-versions"
+url = "https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-package-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/898221960"
+
 [[tools."aqua:syncthing/syncthing"]]
 version = "2.2.0"
 backend = "aqua:syncthing/syncthing"
@@ -463,10 +479,6 @@ backend = "npm:@earendil-works/pi-coding-agent"
 
 [tools."npm:@earendil-works/pi-coding-agent".options]
 aube_args = "--deny-build=@google/genai --deny-build=protobufjs"
-
-[[tools."npm:@openai/codex"]]
-version = "0.177.4"
-backend = "npm:@openai/codex"
 
 [[tools."packslip:github.com/nateberkopec/activity-recall"]]
 version = "0.1.1"

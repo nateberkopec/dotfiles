@@ -32,11 +32,6 @@ class Dotfiles::Migration::RemoveCua < Dotfiles::Migration
     paths
   end
 
-  def admin_user?
-    groups, status = @system.execute(command("groups"))
-    status == 0 && groups.split.include?("admin")
-  end
-
   def tool_installed?
     command_exists?("mise") && command_succeeds?(command("mise", "--cd", @home, "where", TOOL))
   end
