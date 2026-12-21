@@ -21,11 +21,6 @@ class Dotfiles::Migration::MigrateOmniWMToLuau < Dotfiles::Migration
 
   private
 
-  def admin_user?
-    groups, status = @system.execute(command("groups"))
-    status == 0 && groups.split.include?("admin")
-  end
-
   def restart_omniwm
     execute(shell_script(STOP_OMNIWM_SCRIPT))
     execute(shell_script('launchctl kickstart -k "gui/$(id -u)/dev.mise.omniwm"'))

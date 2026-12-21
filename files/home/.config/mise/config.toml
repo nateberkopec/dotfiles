@@ -10,7 +10,7 @@ hk = "2.16.0"
 broot = "1.63.0"
 difftastic = "0.72.0"
 starship = "1.28.0"
-"npm:@openai/codex" = { version = "0.177.4", depends = ["github:aubepkg/aube"] }
+"aqua:openai/codex" = "0.179.0"
 pipx = "1.21.2"
 uv = "0.13.15"
 "pipx:playwright" = { version = "1.66.0", depends = ["pipx", "uv"] }

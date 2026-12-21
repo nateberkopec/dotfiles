@@ -64,5 +64,10 @@ class Dotfiles
     def homebrew_command(*args)
       env_command(HOMEBREW_ENV, "brew", *args)
     end
+
+    def admin_user?
+      groups, status = @system.execute(command("groups"))
+      status == 0 && groups.split.include?("admin")
+    end
   end
 end
